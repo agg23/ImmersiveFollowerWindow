@@ -9,15 +9,11 @@ import SwiftUI
 import RealityKit
 
 struct ContentView: View {
+    let model: AppModel
 
     var body: some View {
         VStack {
-            ToggleImmersiveSpaceButton()
+            ToggleImmersiveSpaceButton(model: self.model)
         }
     }
-}
-
-#Preview(windowStyle: .automatic) {
-    ContentView()
-        .environment(AppModel())
 }

@@ -9,32 +9,25 @@ import SwiftUI
 
 @main
 struct ImmersiveFollowerWindowApp: App {
+    let immersiveSpaceID = "ImmersiveSpace"
 
     @State private var appModel = AppModel()
-    @State private var avPlayerViewModel = AVPlayerViewModel()
 
     var body: some Scene {
         WindowGroup {
-            if avPlayerViewModel.isPlaying {
-                AVPlayerView(viewModel: avPlayerViewModel)
-            } else {
-                ContentView()
-                    .environment(appModel)
-            }
+            ContentView(model: self.appModel)
+                .environment(self.appModel)
         }
 
-        ImmersiveSpace(id: appModel.immersiveSpaceID) {
-            ImmersiveView()
-                .environment(appModel)
+        ImmersiveSpace(id: immersiveSpaceID) {
+            ImmersiveView(model: self.appModel)
                 .onAppear {
-                    appModel.immersiveSpaceState = .open
-                    avPlayerViewModel.play()
+                    self.appModel.immersiveSpaceState = .open
                 }
                 .onDisappear {
-                    appModel.immersiveSpaceState = .closed
-                    avPlayerViewModel.reset()
+                    self.appModel.immersiveSpaceState = .closed
                 }
         }
-        .immersionStyle(selection: .constant(.progressive), in: .progressive)
+        .immersionStyle(selection: .constant(.mixed), in: .mixed)
     }
 }
